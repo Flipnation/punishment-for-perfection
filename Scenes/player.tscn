@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://brx7b7e7rny2u"]
+
+[ext_resource type="Script" uid="uid://by73fw7voyqjx" path="res://scripts/Player.gd" id="1_vgqql"]
+[ext_resource type="Texture2D" uid="uid://ch4mohmtv7p0f" path="res://sprites/Player/Knight_Idle.png" id="2_fkybt"]
+[ext_resource type="Texture2D" uid="uid://c5nt3xpxyrns1" path="res://sprites/Player/Knight_Walk.png" id="3_x3wgy"]
+[ext_resource type="Texture2D" uid="uid://cftbplyx531au" path="res://sprites/Player/fx_SwordSmear_8x8.png" id="4_3smsa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0xuy"]
+atlas = ExtResource("2_fkybt")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0atg"]
+atlas = ExtResource("2_fkybt")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tanhb"]
+atlas = ExtResource("2_fkybt")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_66a43"]
+atlas = ExtResource("2_fkybt")
+region = Rect2(24, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_knj8o"]
+atlas = ExtResource("3_x3wgy")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c6umf"]
+atlas = ExtResource("3_x3wgy")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6u3u"]
+atlas = ExtResource("3_x3wgy")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_srqus"]
+atlas = ExtResource("3_x3wgy")
+region = Rect2(24, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2ltt4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q0xuy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w0atg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tanhb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_66a43")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_knj8o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c6umf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6u3u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_srqus")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8pbun"]
+size = Vector2(7, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
+size = Vector2(10, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8erm5"]
+atlas = ExtResource("4_3smsa")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1ek2"]
+atlas = ExtResource("4_3smsa")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tx1dd"]
+atlas = ExtResource("4_3smsa")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gymyn"]
+atlas = ExtResource("4_3smsa")
+region = Rect2(24, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hqtel"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8erm5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1ek2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tx1dd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gymyn")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Player" type="CharacterBody2D" unique_id=1072111071]
+script = ExtResource("1_vgqql")
+countdown = 200
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=521092955]
+sprite_frames = SubResource("SpriteFrames_2ltt4")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=415671369]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_8pbun")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1801557629]
+zoom = Vector2(5, 5)
+position_smoothing_enabled = true
+position_smoothing_speed = 3.0
+
+[node name="SwordLeft" type="Area2D" parent="." unique_id=1127944831]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SwordLeft" unique_id=2119178082]
+position = Vector2(-9, 0)
+shape = SubResource("RectangleShape2D_i3pqv")
+
+[node name="SwordSprite" type="AnimatedSprite2D" parent="SwordLeft" unique_id=324943832]
+position = Vector2(-8, 0)
+sprite_frames = SubResource("SpriteFrames_hqtel")
+frame = 3
+frame_progress = 1.0

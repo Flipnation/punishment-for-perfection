@@ -2,7 +2,14 @@ extends CharacterBody2D
 
 
 @export var speed = 3
+@export var countdown = 50
+@export var health = 100
+@export var damage = 10
+var dynamic_count = countdown
 
+func _ready():
+	$Sprite2D.play("idle")
+	$SwordLeft/SwordSprite.connect("animation_finished", Callable(self, "_on_anim_finished"))
 
 func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("ui_right"):
@@ -42,3 +49,17 @@ func _physics_process(delta: float) -> void:
 	else:
 		$Sprite2D.play("idle")
 		$Sprite2D.rotation_degrees = 0
+	if dynamic_count != 0:
+		dynamic_count -= 1
+	if dynamic_count == 0:
+		_countdown_end()
+
+func _countdown_end():
+	print("anim started")
+	$SwordLeft.visible = true
+	$SwordLeft/SwordSprite.play("default")
+
+func _on_anim_finished():
+	$SwordLeft.visible = false
+	print("anim finished")
+	dynamic_count = countdown
