@@ -167,16 +167,25 @@ animations = [{
 }]
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1271537823 groups=["enemy"]]
+motion_mode = 1
+wall_min_slide_angle = 0.0
 script = ExtResource("1_287tu")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=241491937]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1383330923]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1383330923]
 shape = SubResource("RectangleShape2D_3yqyl")
+disabled = true
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1938566621]
 sprite_frames = SubResource("SpriteFrames_l1fjw")
 animation = &"walk"
 frame_progress = 0.87569433
 
-[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1438727057]
+avoidance_enabled = true
+
+[node name="Recalc Timer" type="Timer" parent="." unique_id=1701458490]
+wait_time = 0.1
+autostart = true
+
+[connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]
+[connection signal="timeout" from="Recalc Timer" to="." method="_on_recalc_timer_timeout"]

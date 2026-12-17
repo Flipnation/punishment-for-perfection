@@ -4,9 +4,18 @@
 [ext_resource type="TileSet" uid="uid://7blispspy5rs" path="res://placeholder.tres" id="2_rgh2o"]
 [ext_resource type="PackedScene" uid="uid://rb7afnbak2g3" path="res://Scenes/enemy.tscn" id="3_pbw6q"]
 
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_kln2b"]
+vertices = PackedVector2Array(-132.20313, 119.02344, -205.34375, 75.140625, -215.35156, -87.82031, -105.99219, -86, 197.64844, 121.921875, 213.67188, -91.82031, 219.92969, -1.53125)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(4, 3, 5, 6)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-106, -96, -226, -98, -215, 81, -135, 129, 206, 132, 230, -1, 223, -102)])
+
 [node name="Node2D" type="Node2D" unique_id=663917707]
 
 [node name="Player" parent="." unique_id=1072111071 instance=ExtResource("1_kln2b")]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="Player" unique_id=1467828699]
+visible = false
+navigation_polygon = SubResource("NavigationPolygon_kln2b")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2061137953]
 visibility_layer = 512
@@ -16,3 +25,12 @@ tile_set = ExtResource("2_rgh2o")
 
 [node name="Enemy" parent="." unique_id=1271537823 instance=ExtResource("3_pbw6q")]
 position = Vector2(-106, 48)
+
+[node name="Enemy2" parent="." unique_id=1965142417 instance=ExtResource("3_pbw6q")]
+position = Vector2(-93, 22)
+
+[node name="Enemy3" parent="." unique_id=1812046724 instance=ExtResource("3_pbw6q")]
+position = Vector2(-82, 49)
+
+[node name="Enemy4" parent="." unique_id=102355522 instance=ExtResource("3_pbw6q")]
+position = Vector2(-109, 27)
