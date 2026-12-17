@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://blvfps40du6kr"]
+
+[ext_resource type="Script" uid="uid://dp2j31gblvcon" path="res://scripts/bow.gd" id="1_77vhn"]
+[ext_resource type="Texture2D" uid="uid://diexhtfifwks2" path="res://sprites/Weapon/bow.png" id="2_6qgiv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lin4x"]
+radius = 45.8
+
+[node name="Bow" type="Area2D" unique_id=1844959946]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_77vhn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=499329548]
+shape = SubResource("CircleShape2D_lin4x")
+
+[node name="WeaponPivot" type="Marker2D" parent="." unique_id=305654467]
+
+[node name="BowSprite" type="Sprite2D" parent="WeaponPivot" unique_id=1885519391]
+position = Vector2(7, 0)
+rotation = 0.7853982
+texture = ExtResource("2_6qgiv")
+
+[node name="ShootingPoint" type="Marker2D" parent="WeaponPivot/BowSprite" unique_id=1567203534]
+unique_name_in_owner = true
+position = Vector2(2.1213202, -2.1213202)
+rotation = -0.7853982
+
+[node name="ArrowCountdown" type="Timer" parent="." unique_id=160241720]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="ArrowCountdown" to="." method="_on_arrow_countdown_timeout"]

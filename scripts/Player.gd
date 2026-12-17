@@ -1,12 +1,16 @@
 extends CharacterBody2D
 
+signal death
 
 @export var speed = 3
-@export var health = 100
+@export var health = 100.0
+@export var defense = 2
+@export var exp = 0
+@export var level = 1
+@export var level_condition = 100
 
 func _ready():
 	$Sprite2D.play("idle")
-	$SwordLeft/SwordSprite.connect("animation_finished", Callable(self, "_on_anim_finished"))
 
 func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("ui_right"):
@@ -46,3 +50,23 @@ func _physics_process(delta: float) -> void:
 	else:
 		$Sprite2D.play("idle")
 		$Sprite2D.rotation_degrees = 0
+	var damage_rate = 10.0 / defense
+	var overlapping_mobs = %HurtBox.get_overlapping_bodies()
+	if overlapping_mobs.size() > 0:
+		health -= damage_rate * overlapping_mobs.size() * delta
+		%ProgressBar.value = health
+		if health <= 0.0:
+			death.emit()
+
+func level_check():
+	if exp >= level_condition:
+		print("level up!")
+		level += 1
+		exp = 0
+		level_condition += level_condition
+
+func _on_hurt_box_area_entered(area: Area2D) -> void:
+	if area.is_in_group("exp"):
+		exp += 50
+		level_check()
+		area.queue_free()

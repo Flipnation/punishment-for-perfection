@@ -1,8 +1,15 @@
 [gd_scene format=4 uid="uid://dbi04wk8hvf0d"]
 
 [ext_resource type="PackedScene" uid="uid://brx7b7e7rny2u" path="res://Scenes/player.tscn" id="1_kln2b"]
+[ext_resource type="Script" uid="uid://c3mdhvceyi64k" path="res://scripts/game_manager.gd" id="1_rgh2o"]
 [ext_resource type="TileSet" uid="uid://7blispspy5rs" path="res://placeholder.tres" id="2_rgh2o"]
 [ext_resource type="PackedScene" uid="uid://rb7afnbak2g3" path="res://Scenes/enemy.tscn" id="3_pbw6q"]
+
+[sub_resource type="Curve2D" id="Curve2D_pbw6q"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -237, -172, 0, 0, 0, 0, 251, -179, 0, 0, 0, 0, 250, 183, 0, 0, 0, 0, -247, 175, 0, 0, 0, 0, -239, -172, 0, 0, 0, 0, -237, -172)
+}
+point_count = 6
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_kln2b"]
 vertices = PackedVector2Array(-132.20313, 119.02344, -205.34375, 75.140625, -215.35156, -87.82031, -105.99219, -86, 197.64844, 121.921875, 213.67188, -91.82031, 219.92969, -1.53125)
@@ -10,8 +17,17 @@ polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32
 outlines = Array[PackedVector2Array]([PackedVector2Array(-106, -96, -226, -98, -215, 81, -135, 129, 206, 132, 230, -1, 223, -102)])
 
 [node name="Node2D" type="Node2D" unique_id=663917707]
+script = ExtResource("1_rgh2o")
 
 [node name="Player" parent="." unique_id=1072111071 instance=ExtResource("1_kln2b")]
+
+[node name="Path2D" type="Path2D" parent="Player" unique_id=26338473]
+curve = SubResource("Curve2D_pbw6q")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Player/Path2D" unique_id=1279963833]
+unique_name_in_owner = true
+position = Vector2(-237, -172)
+rotation = -0.0143432785
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="Player" unique_id=1467828699]
 visible = false
@@ -34,3 +50,9 @@ position = Vector2(-82, 49)
 
 [node name="Enemy4" parent="." unique_id=102355522 instance=ExtResource("3_pbw6q")]
 position = Vector2(-109, 27)
+
+[node name="Timer" type="Timer" parent="." unique_id=1904712984]
+wait_time = 0.4
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

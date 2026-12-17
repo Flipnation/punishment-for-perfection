@@ -115,7 +115,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_doop2")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"death",
 "speed": 5.0
 }, {
@@ -166,19 +166,26 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_287tu"]
+bg_color = Color(0.1882353, 0.20392157, 0.18039216, 0.45490196)
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0830c"]
+bg_color = Color(0.9647059, 0.42122206, 0.45002517, 1)
+corner_detail = 1
+
 [node name="Enemy" type="CharacterBody2D" unique_id=1271537823 groups=["enemy"]]
+collision_layer = 2
 motion_mode = 1
 wall_min_slide_angle = 0.0
 script = ExtResource("1_287tu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1383330923]
 shape = SubResource("RectangleShape2D_3yqyl")
-disabled = true
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1938566621]
 sprite_frames = SubResource("SpriteFrames_l1fjw")
-animation = &"walk"
-frame_progress = 0.87569433
+animation = &"death"
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1438727057]
 avoidance_enabled = true
@@ -187,5 +194,17 @@ avoidance_enabled = true
 wait_time = 0.1
 autostart = true
 
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1777644836]
+unique_name_in_owner = true
+offset_left = -5.0
+offset_top = -7.0
+offset_right = 5.0
+offset_bottom = -5.0
+theme_override_styles/background = SubResource("StyleBoxFlat_287tu")
+theme_override_styles/fill = SubResource("StyleBoxFlat_0830c")
+value = 100.0
+show_percentage = false
+
+[connection signal="animation_finished" from="Sprite2D" to="." method="_on_sprite_2d_animation_finished"]
 [connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]
 [connection signal="timeout" from="Recalc Timer" to="." method="_on_recalc_timer_timeout"]

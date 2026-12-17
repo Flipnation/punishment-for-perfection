@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://by73fw7voyqjx" path="res://scripts/Player.gd" id="1_vgqql"]
 [ext_resource type="Texture2D" uid="uid://ch4mohmtv7p0f" path="res://sprites/Player/Knight_Idle.png" id="2_fkybt"]
 [ext_resource type="Texture2D" uid="uid://c5nt3xpxyrns1" path="res://sprites/Player/Knight_Walk.png" id="3_x3wgy"]
+[ext_resource type="PackedScene" uid="uid://blvfps40du6kr" path="res://Scenes/Bow.tscn" id="4_vgqql"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q0xuy"]
 atlas = ExtResource("2_fkybt")
@@ -76,6 +77,17 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8pbun"]
 size = Vector2(7, 8)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgqql"]
+size = Vector2(9, 10)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fkybt"]
+bg_color = Color(0.1882353, 0.20392157, 0.18039216, 0.45490196)
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x3wgy"]
+bg_color = Color(0.5527367, 0.96484375, 0.62008584, 1)
+corner_detail = 1
+
 [node name="Player" type="CharacterBody2D" unique_id=1072111071 groups=["player"]]
 script = ExtResource("1_vgqql")
 
@@ -91,3 +103,28 @@ shape = SubResource("RectangleShape2D_8pbun")
 zoom = Vector2(5, 5)
 position_smoothing_enabled = true
 position_smoothing_speed = 3.0
+
+[node name="Dagger" parent="." unique_id=1844959946 instance=ExtResource("4_vgqql")]
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=1299664627]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1268730766]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_vgqql")
+debug_color = Color(0.70196074, 0, 0.054099612, 0.41960785)
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1947832062]
+unique_name_in_owner = true
+offset_left = -6.0
+offset_top = -8.0
+offset_right = 4.0
+offset_bottom = -6.0
+theme_override_styles/background = SubResource("StyleBoxFlat_fkybt")
+theme_override_styles/fill = SubResource("StyleBoxFlat_x3wgy")
+value = 100.0
+show_percentage = false
+
+[connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]
