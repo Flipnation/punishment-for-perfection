@@ -20,6 +20,12 @@ config/icon="res://icon.svg"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+weapon=""
+player=""
+enemy=""
+
 [gui]
 
 common/auto_focus_strategy=1

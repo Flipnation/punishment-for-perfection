@@ -55,11 +55,11 @@ func _physics_process(delta: float) -> void:
 		_countdown_end()
 
 func _countdown_end():
-	print("anim started")
 	$SwordLeft.visible = true
+	$SwordLeft.monitorable = true
 	$SwordLeft/SwordSprite.play("default")
 
 func _on_anim_finished():
 	$SwordLeft.visible = false
-	print("anim finished")
+	$SwordLeft.monitorable = false
 	dynamic_count = countdown

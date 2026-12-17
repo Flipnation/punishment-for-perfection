@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ch4mohmtv7p0f" path="res://sprites/Player/Knight_Idle.png" id="2_fkybt"]
 [ext_resource type="Texture2D" uid="uid://c5nt3xpxyrns1" path="res://sprites/Player/Knight_Walk.png" id="3_x3wgy"]
 [ext_resource type="Texture2D" uid="uid://cftbplyx531au" path="res://sprites/Player/fx_SwordSmear_8x8.png" id="4_3smsa"]
+[ext_resource type="Script" uid="uid://d2plmf1pdb6d3" path="res://scripts/weapon.gd" id="4_fkybt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q0xuy"]
 atlas = ExtResource("2_fkybt")
@@ -78,7 +79,7 @@ animations = [{
 size = Vector2(7, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
-size = Vector2(10, 14)
+size = Vector2(27, 30)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8erm5"]
 atlas = ExtResource("4_3smsa")
@@ -116,7 +117,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Player" type="CharacterBody2D" unique_id=1072111071]
+[node name="Player" type="CharacterBody2D" unique_id=1072111071 groups=["player"]]
 script = ExtResource("1_vgqql")
 countdown = 200
 
@@ -133,11 +134,12 @@ zoom = Vector2(5, 5)
 position_smoothing_enabled = true
 position_smoothing_speed = 3.0
 
-[node name="SwordLeft" type="Area2D" parent="." unique_id=1127944831]
-visible = false
+[node name="SwordLeft" type="Area2D" parent="." unique_id=1127944831 groups=["weapon"]]
+monitorable = false
+script = ExtResource("4_fkybt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SwordLeft" unique_id=2119178082]
-position = Vector2(-9, 0)
+position = Vector2(-10.5, 0)
 shape = SubResource("RectangleShape2D_i3pqv")
 
 [node name="SwordSprite" type="AnimatedSprite2D" parent="SwordLeft" unique_id=324943832]

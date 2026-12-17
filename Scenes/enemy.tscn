@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://rb7afnbak2g3"]
 
-[ext_resource type="Script" uid="uid://cfb4okoftdkwn" path="res://scripts/enemy.gd" id="1_iifgy"]
+[ext_resource type="Script" uid="uid://cfb4okoftdkwn" path="res://scripts/enemy.gd" id="1_287tu"]
 [ext_resource type="Texture2D" uid="uid://ifl56oy8wm0s" path="res://sprites/Enemy/Proto-Death.png" id="1_qi2p4"]
 [ext_resource type="Texture2D" uid="uid://minylud44pik" path="res://sprites/Enemy/Proto-Idle.png" id="2_iifgy"]
 [ext_resource type="Texture2D" uid="uid://dkluyeo0k7kdx" path="res://sprites/Enemy/Proto-run.png" id="3_epg4t"]
@@ -166,8 +166,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Enemy" type="CharacterBody2D" unique_id=1271537823]
-script = ExtResource("1_iifgy")
+[node name="Enemy" type="CharacterBody2D" unique_id=1271537823 groups=["enemy"]]
+script = ExtResource("1_287tu")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=241491937]
 
@@ -178,3 +178,5 @@ shape = SubResource("RectangleShape2D_3yqyl")
 sprite_frames = SubResource("SpriteFrames_l1fjw")
 animation = &"walk"
 frame_progress = 0.87569433
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
