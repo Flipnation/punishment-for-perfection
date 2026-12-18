@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://c3mdhvceyi64k" path="res://scripts/game_manager.gd" id="1_rgh2o"]
 [ext_resource type="TileSet" uid="uid://7blispspy5rs" path="res://placeholder.tres" id="2_rgh2o"]
 [ext_resource type="PackedScene" uid="uid://rb7afnbak2g3" path="res://Scenes/enemy.tscn" id="3_pbw6q"]
+[ext_resource type="AudioStream" uid="uid://cyr3nrude540x" path="res://audio/music/Dark Wind.wav" id="5_pbw6q"]
+[ext_resource type="Script" uid="uid://ccdwp2cla5i1u" path="res://Scenes/panel.gd" id="6_jw32o"]
+[ext_resource type="FontFile" uid="uid://8epr5dd3ryd3" path="res://webfontkit-BoldPixels/boldpixels.ttf" id="6_v1gob"]
 
 [sub_resource type="Curve2D" id="Curve2D_pbw6q"]
 _data = {
@@ -15,6 +18,9 @@ point_count = 6
 vertices = PackedVector2Array(-132.20313, 119.02344, -205.34375, 75.140625, -215.35156, -87.82031, -105.99219, -86, 197.64844, 121.921875, 213.67188, -91.82031, 219.92969, -1.53125)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(4, 3, 5, 6)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-106, -96, -226, -98, -215, 81, -135, 129, 206, 132, 230, -1, 223, -102)])
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pbw6q"]
+bg_color = Color(0, 0, 0, 0.34509805)
 
 [node name="Node2D" type="Node2D" unique_id=663917707]
 script = ExtResource("1_rgh2o")
@@ -54,5 +60,55 @@ position = Vector2(-109, 27)
 [node name="Timer" type="Timer" parent="." unique_id=1904712984]
 wait_time = 0.4
 autostart = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=547872767]
+stream = ExtResource("5_pbw6q")
+autoplay = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=992104219]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1850604757]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -114.0
+offset_right = 110.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pbw6q")
+script = ExtResource("6_jw32o")
+
+[node name="Minutes" type="Label" parent="CanvasLayer/Panel" unique_id=1082717494]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 5.0
+offset_right = 94.0
+offset_bottom = 33.0
+theme_override_fonts/font = ExtResource("6_v1gob")
+theme_override_font_sizes/font_size = 32
+text = "00."
+horizontal_alignment = 1
+
+[node name="Seconds" type="Label" parent="CanvasLayer/Panel" unique_id=1225672859]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 5.0
+offset_right = 136.0
+offset_bottom = 33.0
+theme_override_fonts/font = ExtResource("6_v1gob")
+theme_override_font_sizes/font_size = 32
+text = "00."
+horizontal_alignment = 1
+
+[node name="Msecs" type="Label" parent="CanvasLayer/Panel" unique_id=1594820483]
+layout_mode = 0
+offset_left = 133.0
+offset_top = 5.0
+offset_right = 175.0
+offset_bottom = 33.0
+theme_override_fonts/font = ExtResource("6_v1gob")
+theme_override_font_sizes/font_size = 32
+text = "00"
+horizontal_alignment = 1
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

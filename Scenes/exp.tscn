@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bba7epkp1vthc"]
 
 [ext_resource type="Texture2D" uid="uid://cr44u060ims3f" path="res://sprites/exp.png" id="1_frmsu"]
+[ext_resource type="Script" uid="uid://dl0j8haqwncy2" path="res://Scenes/exp.gd" id="1_wj1kd"]
+[ext_resource type="AudioStream" uid="uid://b4ag63actkono" path="res://audio/sfx/DSGNMisc_HIT-Bitcrusher_HY_PC-003.wav" id="3_yydcg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hejcn"]
 radius = 19.34
@@ -8,9 +10,16 @@ radius = 19.34
 [node name="LevelUp" type="Area2D" unique_id=411419689 groups=["exp"]]
 collision_layer = 2
 collision_mask = 3
+script = ExtResource("1_wj1kd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2083408689]
 shape = SubResource("CircleShape2D_hejcn")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1036361675]
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_frmsu")
+
+[node name="sfx_hit" type="AudioStreamPlayer2D" parent="." unique_id=1104684201]
+unique_name_in_owner = true
+stream = ExtResource("3_yydcg")
+volume_db = -21.934

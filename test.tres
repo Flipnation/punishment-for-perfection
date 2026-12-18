@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SingleShot" format=3 uid="uid://bxom55vr6dj15"]
+
+[ext_resource type="PackedScene" uid="uid://c5m12su6huk26" path="res://Scenes/projectile.tscn" id="1_hr0ed"]
+[ext_resource type="Script" uid="uid://t4u2slo4i23f" path="res://scripts/singleShot.gd" id="2_ofhgo"]
+
+[resource]
+script = ExtResource("2_ofhgo")
+metadata/_custom_type_script = "uid://t4u2slo4i23f"

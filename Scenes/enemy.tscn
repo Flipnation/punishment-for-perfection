@@ -1,170 +1,11 @@
 [gd_scene format=3 uid="uid://rb7afnbak2g3"]
 
 [ext_resource type="Script" uid="uid://cfb4okoftdkwn" path="res://scripts/enemy.gd" id="1_287tu"]
-[ext_resource type="Texture2D" uid="uid://ifl56oy8wm0s" path="res://sprites/Enemy/Proto-Death.png" id="1_qi2p4"]
-[ext_resource type="Texture2D" uid="uid://minylud44pik" path="res://sprites/Enemy/Proto-Idle.png" id="2_iifgy"]
-[ext_resource type="Texture2D" uid="uid://dkluyeo0k7kdx" path="res://sprites/Enemy/Proto-run.png" id="3_epg4t"]
+[ext_resource type="SpriteFrames" uid="uid://clhb0g1jbe003" path="res://sprites/Enemy/Enemy.tres" id="2_afpow"]
+[ext_resource type="AudioStream" uid="uid://b4ag63actkono" path="res://audio/sfx/DSGNMisc_HIT-Bitcrusher_HY_PC-003.wav" id="5_0830c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3yqyl"]
 size = Vector2(8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wujgv"]
-atlas = ExtResource("1_qi2p4")
-region = Rect2(0, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hb8ge"]
-atlas = ExtResource("1_qi2p4")
-region = Rect2(8, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_e1ltt"]
-atlas = ExtResource("1_qi2p4")
-region = Rect2(16, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dxifv"]
-atlas = ExtResource("1_qi2p4")
-region = Rect2(24, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pwjut"]
-atlas = ExtResource("1_qi2p4")
-region = Rect2(32, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_n0g06"]
-atlas = ExtResource("1_qi2p4")
-region = Rect2(40, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ar8e5"]
-atlas = ExtResource("1_qi2p4")
-region = Rect2(48, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_doop2"]
-atlas = ExtResource("1_qi2p4")
-region = Rect2(56, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5hcft"]
-atlas = ExtResource("2_iifgy")
-region = Rect2(0, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nnovl"]
-atlas = ExtResource("2_iifgy")
-region = Rect2(8, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jmwgi"]
-atlas = ExtResource("2_iifgy")
-region = Rect2(16, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_g2u8i"]
-atlas = ExtResource("2_iifgy")
-region = Rect2(24, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_otto8"]
-atlas = ExtResource("3_epg4t")
-region = Rect2(0, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8q82m"]
-atlas = ExtResource("3_epg4t")
-region = Rect2(8, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_epc7x"]
-atlas = ExtResource("3_epg4t")
-region = Rect2(16, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_o7rgc"]
-atlas = ExtResource("3_epg4t")
-region = Rect2(24, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_kdav3"]
-atlas = ExtResource("3_epg4t")
-region = Rect2(32, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jpbtr"]
-atlas = ExtResource("3_epg4t")
-region = Rect2(40, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qgdfx"]
-atlas = ExtResource("3_epg4t")
-region = Rect2(48, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qku5p"]
-atlas = ExtResource("3_epg4t")
-region = Rect2(56, 0, 8, 8)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_l1fjw"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wujgv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hb8ge")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e1ltt")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dxifv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pwjut")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_n0g06")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ar8e5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_doop2")
-}],
-"loop": 0,
-"name": &"death",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5hcft")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nnovl")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jmwgi")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g2u8i")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_otto8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8q82m")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_epc7x")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_o7rgc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_kdav3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jpbtr")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qgdfx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qku5p")
-}],
-"loop": 1,
-"name": &"walk",
-"speed": 5.0
-}]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_287tu"]
 bg_color = Color(0.1882353, 0.20392157, 0.18039216, 0.45490196)
@@ -184,8 +25,9 @@ script = ExtResource("1_287tu")
 shape = SubResource("RectangleShape2D_3yqyl")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1938566621]
-sprite_frames = SubResource("SpriteFrames_l1fjw")
-animation = &"death"
+modulate = Color(0.97265625, 1, 0.9453125, 1)
+sprite_frames = ExtResource("2_afpow")
+animation = &"walk"
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1438727057]
 avoidance_enabled = true
@@ -205,6 +47,16 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_0830c")
 value = 100.0
 show_percentage = false
 
+[node name="sfx_hit" type="AudioStreamPlayer2D" parent="." unique_id=154166562]
+unique_name_in_owner = true
+stream = ExtResource("5_0830c")
+volume_db = -21.934
+
+[node name="Hurt Timer" type="Timer" parent="." unique_id=1436243550]
+wait_time = 0.2
+
 [connection signal="animation_finished" from="Sprite2D" to="." method="_on_sprite_2d_animation_finished"]
 [connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]
 [connection signal="timeout" from="Recalc Timer" to="." method="_on_recalc_timer_timeout"]
+[connection signal="finished" from="sfx_hit" to="." method="_on_sfx_hit_finished"]
+[connection signal="timeout" from="Hurt Timer" to="." method="_on_hurt_timer_timeout"]

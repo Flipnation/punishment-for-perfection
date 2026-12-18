@@ -20,6 +20,10 @@ config/icon="res://icon.svg"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor]
+
+movie_writer/movie_file="A:/Godot Game Dev/Projects/Git Hub Games/punishment-for-perfection/punishment-for-perfection/Recording/test.avi"
+
 [global_group]
 
 weapon=""

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cto1u62qchgdd"]
+
+[ext_resource type="Script" uid="uid://c3hf6ijatl7r" path="res://scripts/damage.gd" id="1_2odoc"]
+[ext_resource type="FontFile" uid="uid://8epr5dd3ryd3" path="res://webfontkit-BoldPixels/boldpixels.ttf" id="1_g8cbs"]
+
+[node name="Damage" type="Label" unique_id=1954630448]
+offset_left = -19.0
+offset_top = -11.0
+offset_right = 21.0
+offset_bottom = 12.0
+pivot_offset = Vector2(50, 12)
+theme_override_fonts/font = ExtResource("1_g8cbs")
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("1_2odoc")

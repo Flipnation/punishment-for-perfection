@@ -1,3 +1,14 @@
-extends Area2D
+extends Resource
+class_name Weapon
 
-@export var damage = 10
+@export var title: String
+@export var texture: Texture2D
+
+@export var speed: float
+@export var cooldown: float
+@export var damage: float
+
+@export var projectile_node : PackedScene = preload("res://Scenes/projectile.tscn")
+
+func activate(_source, _target, _scene_tree):
+	pass
