@@ -7,7 +7,7 @@ signal death
 @export var defense = 2
 @export var exp = 0
 @export var level = 1
-@export var level_condition = 100
+@export var level_condition = 10
 
 var nearest_enemy : CharacterBody2D
 var nearest_enemy_distance : float = INF
@@ -71,14 +71,23 @@ func _physics_process(delta: float) -> void:
 			death.emit()
 
 func level_check():
-	if exp >= level_condition:
+	%Exp.value = exp
+	if exp >= %Exp.max_value:
 		print("level up!")
 		level += 1
+		%Level.text = "Lv: " + str(level)
+		%Options.show_option()
 		exp = 0
-		level_condition += level_condition
+		%Exp.value = exp
+		if level == 3:
+			level_condition += level_condition
+			%Exp.max_value = level_condition
+		elif level == 7:
+			level_condition += level_condition
+			%Exp.max_value = level_condition
 
 func _on_hurt_box_area_entered(area: Area2D) -> void:
 	if area.is_in_group("exp"):
-		exp += 50
+		exp += 2
 		level_check()
 		area.queue_free()

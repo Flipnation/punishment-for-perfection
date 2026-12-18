@@ -26,6 +26,7 @@ bg_color = Color(0, 0, 0, 0.34509805)
 script = ExtResource("1_rgh2o")
 
 [node name="Player" parent="." unique_id=1072111071 instance=ExtResource("1_kln2b")]
+position = Vector2(33, 0)
 
 [node name="Path2D" type="Path2D" parent="Player" unique_id=26338473]
 curve = SubResource("Curve2D_pbw6q")

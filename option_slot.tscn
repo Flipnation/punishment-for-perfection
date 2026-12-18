@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bqbfpb3nnwsdk"]
+
+[ext_resource type="Texture2D" uid="uid://cp1smiitwc7bj" path="res://sprites/Weapon/magic wand icon.png" id="1_17p83"]
+[ext_resource type="Script" uid="uid://xpj1403gjdyu" path="res://option_slot.gd" id="2_4nfy6"]
+[ext_resource type="FontFile" uid="uid://8epr5dd3ryd3" path="res://webfontkit-BoldPixels/boldpixels.ttf" id="2_65na8"]
+[ext_resource type="Texture2D" uid="uid://bivv8cunsp8uj" path="res://sprites/Weapon/GUI.png" id="3_4nfy6"]
+
+[node name="OptionSlot" type="TextureButton" unique_id=1758540040]
+custom_minimum_size = Vector2(315, 40)
+offset_right = 315.0
+offset_bottom = 40.0
+mouse_filter = 1
+texture_normal = ExtResource("1_17p83")
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("2_4nfy6")
+
+[node name="Label" type="Label" parent="." unique_id=1393647380]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 6.0
+offset_right = 88.0
+offset_bottom = 29.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_65na8")
+theme_override_font_sizes/font_size = 16
+text = "LVL 2"
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="." unique_id=1804223910]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 6.0
+offset_right = 302.0
+offset_bottom = 29.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_65na8")
+theme_override_font_sizes/font_size = 16
+text = "TEST"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1314153428]
+show_behind_parent = true
+custom_minimum_size = Vector2(315, 40)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_4nfy6")
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

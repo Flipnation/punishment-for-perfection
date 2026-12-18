@@ -4,7 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://deldj251v4edb" path="res://sprites/Player/GhostShip_Characters-export.png" id="2_fkybt"]
 [ext_resource type="PackedScene" uid="uid://cok0iltjm37bb" path="res://Scenes/slot.tscn" id="5_x3wgy"]
 [ext_resource type="Resource" uid="uid://bxom55vr6dj15" path="res://wand.tres" id="6_3smsa"]
+[ext_resource type="FontFile" uid="uid://8epr5dd3ryd3" path="res://webfontkit-BoldPixels/boldpixels.ttf" id="6_8erm5"]
 [ext_resource type="Resource" uid="uid://ct28imwgoefch" path="res://test.tres" id="6_x3wgy"]
+[ext_resource type="Script" uid="uid://bjljds2gpr7mf" path="res://Scenes/options.gd" id="7_3smsa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x3wgy"]
 atlas = ExtResource("2_fkybt")
@@ -61,6 +63,12 @@ corner_detail = 1
 bg_color = Color(0.5527367, 0.96484375, 0.62008584, 1)
 corner_detail = 1
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lin4x"]
+bg_color = Color(0, 0, 0, 0.5372549)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mwi41"]
+bg_color = Color(0, 0.80285406, 0.8671875, 1)
+
 [node name="Player" type="CharacterBody2D" unique_id=1072111071 groups=["player"]]
 script = ExtResource("1_vgqql")
 
@@ -115,5 +123,48 @@ weapon = ExtResource("6_x3wgy")
 
 [node name="Slot3" parent="UI/Weapons" unique_id=467959127 instance=ExtResource("5_x3wgy")]
 layout_mode = 2
+
+[node name="Exp" type="ProgressBar" parent="UI" unique_id=1937438998]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_lin4x")
+theme_override_styles/fill = SubResource("StyleBoxFlat_mwi41")
+max_value = 10.0
+value = 2.0
+show_percentage = false
+
+[node name="Level" type="Label" parent="UI/Exp" unique_id=1487030946]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 2.0
+offset_top = -27.0
+offset_right = 58.0
+offset_bottom = 1.0
+theme_override_fonts/font = ExtResource("6_8erm5")
+theme_override_font_sizes/font_size = 32
+text = "Lv:1"
+
+[node name="Options" type="VBoxContainer" parent="UI" unique_id=1549259814 node_paths=PackedStringArray("weapons")]
+unique_name_in_owner = true
+process_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_3smsa")
+weapons = NodePath("../Weapons")
 
 [connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]
