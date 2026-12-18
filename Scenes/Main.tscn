@@ -5,7 +5,7 @@
 [ext_resource type="TileSet" uid="uid://7blispspy5rs" path="res://placeholder.tres" id="2_rgh2o"]
 [ext_resource type="PackedScene" uid="uid://rb7afnbak2g3" path="res://Scenes/enemy.tscn" id="3_pbw6q"]
 [ext_resource type="AudioStream" uid="uid://cyr3nrude540x" path="res://audio/music/Dark Wind.wav" id="5_pbw6q"]
-[ext_resource type="Script" uid="uid://ccdwp2cla5i1u" path="res://Scenes/panel.gd" id="6_jw32o"]
+[ext_resource type="Script" uid="uid://ccdwp2cla5i1u" path="res://scripts/panel.gd" id="6_jw32o"]
 [ext_resource type="FontFile" uid="uid://8epr5dd3ryd3" path="res://webfontkit-BoldPixels/boldpixels.ttf" id="6_v1gob"]
 
 [sub_resource type="Curve2D" id="Curve2D_pbw6q"]

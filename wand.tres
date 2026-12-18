@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SingleShot" format=3 uid="uid://bxom55vr6dj15"]
+
+[ext_resource type="PackedScene" uid="uid://c5m12su6huk26" path="res://Scenes/projectile.tscn" id="1_6bv0g"]
+[ext_resource type="Script" uid="uid://t4u2slo4i23f" path="res://scripts/singleShot.gd" id="2_cru30"]
+[ext_resource type="Texture2D" uid="uid://cp1smiitwc7bj" path="res://sprites/Weapon/magic wand icon.png" id="3_yhsd0"]
+
+[resource]
+script = ExtResource("2_cru30")
+title = "Magic Wand"
+texture = ExtResource("3_yhsd0")
+speed = 150.0
+cooldown = 1.0
+damage = 10.0
+metadata/_custom_type_script = "uid://t4u2slo4i23f"

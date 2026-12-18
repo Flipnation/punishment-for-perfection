@@ -7,6 +7,7 @@
 radius = 45.8
 
 [node name="Bow" type="Area2D" unique_id=1844959946]
+rotation = 0.00054371357
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_77vhn")
@@ -24,7 +25,7 @@ texture = ExtResource("2_6qgiv")
 [node name="ShootingPoint" type="Marker2D" parent="WeaponPivot/BowSprite" unique_id=1567203534]
 unique_name_in_owner = true
 position = Vector2(2.1213202, -2.1213202)
-rotation = -0.7853982
+rotation = -0.82030475
 
 [node name="ArrowCountdown" type="Timer" parent="." unique_id=160241720]
 wait_time = 0.5

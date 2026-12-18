@@ -3,8 +3,10 @@ class_name SingleShot
 
 func shoot(source, target, scene_tree):
 	if target == null:
+		print("null")
 		return
 	
+	print("working")
 	var projectile = projectile_node.instantiate()
 	
 	projectile.position = source.position
@@ -15,4 +17,5 @@ func shoot(source, target, scene_tree):
 	scene_tree.current_scene.add_child(projectile)
 
 func activate(source, target, scene_tree):
+	print("active")
 	shoot(source, target, scene_tree)

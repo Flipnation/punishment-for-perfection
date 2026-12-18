@@ -1,21 +1,26 @@
 extends CharacterBody2D
 
+@export var player_reference: CharacterBody2D
 @onready var target = $"../Player"
 @onready var speed = 50
 @onready var damage = 10
 @onready var health = 100 
 @onready var knockback: Vector2 = Vector2.ZERO
 @onready var knockback_timer: float = 0.0
+var seperation : float
 var alive = true
+var elite = false
 var exp = preload("res://Scenes/exp.tscn").instantiate()
 var dmg_popup = preload("res://Scenes/damage.tscn")
 
 func _ready() -> void:
+	player_reference = $"../Player"
 	$NavigationAgent2D.path_desired_distance = 4
 	$NavigationAgent2D.target_desired_distance = 4
 	$Sprite2D.play("walk")
 
 func _physics_process(delta: float) -> void:
+	check_separation(delta)
 	if !alive:
 		return
 	if $NavigationAgent2D.is_navigation_finished():
@@ -35,6 +40,14 @@ func _physics_process(delta: float) -> void:
 		else:
 			rotation_degrees = 6
 		$NavigationAgent2D.set_velocity(direction * speed)
+
+func check_separation(delta):
+	seperation = (player_reference.position - position).length()
+	if seperation >= 500 and not elite:
+		queue_free()
+	
+	if seperation < player_reference.nearest_enemy_distance:
+		player_reference.nearest_enemy = self
 
 func take_damage(damage: int, damage_pos: Vector2):
 	damage_popup(damage)

@@ -1,8 +1,14 @@
-[gd_resource type="Resource" script_class="SingleShot" format=3 uid="uid://bxom55vr6dj15"]
+[gd_resource type="Resource" script_class="Arrow" format=3 uid="uid://ct28imwgoefch"]
 
 [ext_resource type="PackedScene" uid="uid://c5m12su6huk26" path="res://Scenes/projectile.tscn" id="1_hr0ed"]
-[ext_resource type="Script" uid="uid://t4u2slo4i23f" path="res://scripts/singleShot.gd" id="2_ofhgo"]
+[ext_resource type="Script" uid="uid://cxsjibo3aov4" path="res://test.gd" id="2_hr0ed"]
+[ext_resource type="Texture2D" uid="uid://c8bbhgf4arm3d" path="res://sprites/Weapon/bow icon.png" id="3_ofhgo"]
 
 [resource]
-script = ExtResource("2_ofhgo")
-metadata/_custom_type_script = "uid://t4u2slo4i23f"
+script = ExtResource("2_hr0ed")
+total_distance = 50.0
+texture = ExtResource("3_ofhgo")
+speed = 100.0
+cooldown = 0.5
+damage = 40.0
+metadata/_custom_type_script = "uid://cxsjibo3aov4"

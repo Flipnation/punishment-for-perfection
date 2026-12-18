@@ -9,10 +9,19 @@ signal death
 @export var level = 1
 @export var level_condition = 100
 
+var nearest_enemy : CharacterBody2D
+var nearest_enemy_distance : float = INF
+
 func _ready():
 	$Sprite2D.play("idle")
 
 func _physics_process(delta: float) -> void:
+	
+	if nearest_enemy:
+		nearest_enemy_distance = nearest_enemy.seperation
+	else:
+		nearest_enemy_distance = INF
+	
 	if Input.is_action_pressed("ui_right"):
 		velocity.x = 1
 	elif Input.is_action_pressed("ui_left"):
@@ -54,6 +63,9 @@ func _physics_process(delta: float) -> void:
 	var overlapping_mobs = %HurtBox.get_overlapping_bodies()
 	if overlapping_mobs.size() > 0:
 		health -= damage_rate * overlapping_mobs.size() * delta
+		var tween = get_tree().create_tween()
+		tween.tween_property($Sprite2D, "modulate", Color(3, 0.25, 0.25), 0.2)
+		tween.chain().tween_property($Sprite2D, "modulate", Color(1, 1, 1), 0.2)
 		%ProgressBar.value = health
 		if health <= 0.0:
 			death.emit()

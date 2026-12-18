@@ -1,22 +1,23 @@
 [gd_scene format=3 uid="uid://c5m12su6huk26"]
 
 [ext_resource type="Script" uid="uid://28woxvmhf7lf" path="res://Scenes/projectile.gd" id="1_f8cdk"]
+[ext_resource type="Texture2D" uid="uid://dwwdp87cowyuu" path="res://sprites/projectile_magic.png" id="2_yr2qt"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_at5ip"]
-size = Vector2(10, 10)
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_afpow"]
-size = Vector2(10, 10)
+[sub_resource type="CircleShape2D" id="CircleShape2D_yr2qt"]
+radius = 7.0
 
 [node name="Projectile" type="Area2D" unique_id=1851366187]
+collision_layer = 0
+collision_mask = 2
 script = ExtResource("1_f8cdk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1174749563]
-shape = SubResource("RectangleShape2D_at5ip")
+shape = SubResource("CircleShape2D_yr2qt")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=530730381]
-texture = SubResource("PlaceholderTexture2D_afpow")
+texture = ExtResource("2_yr2qt")
 
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=859391834]
 
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_screen_exited"]
